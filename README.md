@@ -1,6 +1,6 @@
 # DocAudit Engine (working name)
 
-**Development preview — 0.1.0a2.** Local, evidence-first document validation across heterogeneous files. It runs without an LLM, API key, telemetry or network access. It is not an assurance opinion, legal compliance certification, or full visual document review.
+**Development preview — 0.1.0a3.** Local, evidence-first document validation across heterogeneous files. It runs without an LLM, API key, telemetry or network access. It is not an assurance opinion, legal compliance certification, or full visual document review.
 
 ## Quick start
 
@@ -11,7 +11,7 @@ python -m pip install -e '.[pdf,yaml]'
 docaudit sample_documents/proposal.txt sample_documents/contract.txt --rules rulepacks/demo.json --out report.json
 ```
 
-The synthetic demonstration intentionally returns exit code 1 with three findings and two passes. Exit code 0 means all configured checks passed with complete extraction scope; 1 means violations with complete scope; 2 means incomplete/ambiguous coverage or execution error. Existing output files are never overwritten. Reports may include sensitive source text; store them privately.
+The synthetic demonstration intentionally returns exit code 1 with three findings and two passes. Exit code 0 means all configured checks passed with complete extraction scope; 1 means violations with complete scope; 2 means incomplete/ambiguous coverage or execution error. The CLI runs the audit in a subprocess with a configurable deadline (`--timeout 60`, from 0.01 to 600 seconds); no report is written on timeout. This is not a memory or security sandbox. Existing output files are never overwritten. Reports may include sensitive source text; store them privately.
 
 ```python
 from docaudit import audit, ingest
@@ -56,6 +56,10 @@ python benchmarks/run.py
 ```
 
 See `docs/validation.md`. The benchmark measures controlled synthetic exact-field comparisons only; it cannot establish general document auditing accuracy. Contributions should include synthetic regression fixtures, tests and a description of extraction coverage.
+
+## Independent testers welcome
+
+See the [public pilot protocol](docs/pilot.md) and [open call for independent testing](https://github.com/mateusmdsantos/docaudit-engine/issues/1). Please report reproducible results, including failures, using synthetic data only.
 
 ## License and status
 

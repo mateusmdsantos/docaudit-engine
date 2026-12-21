@@ -20,10 +20,20 @@ def load_rules(path: str | Path) -> list[dict[str, Any]]:
         raise ValueError("Rulepack exceeds size limit")
     if p.suffix.lower() in {".yaml", ".yml"}:
         import yaml
-        obj = yaml.safe_load(raw)
+        try:
+            obj = yaml.safe_load(raw)
+        except yaml.YAMLError as exc:
+            raise ValueError("Invalid YAML rulepack") from exc
     else:
-        obj = json.loads(raw)
-    if not isinstance(obj, dict) or obj.get("version") != 1:
+        def unique(pairs):
+            result = {}
+            for key, value in pairs:
+                if key in result:
+                    raise ValueError(f"Duplicate JSON rulepack key: {key}")
+                result[key] = value
+            return result
+        obj = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(obj, dict) or type(obj.get("version")) is not int or obj.get("version") != 1:
         raise ValueError("Expected version 1 rulepack")
     return validate(obj.get("rules"))
 
@@ -37,7 +47,8 @@ def validate(rules: Any) -> list[dict[str, Any]]:
             raise ValueError("Rules require unique non-empty IDs")
         seen.add(rule["id"])
         kind = rule.get("type")
-        if kind not in KINDS or rule.get("severity", "medium") not in SEVERITIES:
+        severity = rule.get("severity", "medium")
+        if not isinstance(kind, str) or kind not in KINDS or not isinstance(severity, str) or severity not in SEVERITIES:
             raise ValueError(f"Invalid type/severity: {rule['id']}")
         for key in ("left", "right") if kind in {"equal", "date_order"} else ("left",):
             selector = rule.get(key)
@@ -49,8 +60,11 @@ def validate(rules: Any) -> list[dict[str, Any]]:
                 re.compile(selector["pattern"])
             except re.error as exc:
                 raise ValueError("Invalid selector regex") from exc
-        if rule.get("value_type", "text") not in {"text", "number", "date"}:
+        value_type = rule.get("value_type", "text")
+        if not isinstance(value_type, str) or value_type not in {"text", "number", "date"}:
             raise ValueError("Invalid value_type")
+        if "suggestion" in rule and not isinstance(rule["suggestion"], str):
+            raise ValueError("Suggestion must be text")
         if kind == "range":
             try:
                 low, high = Decimal(str(rule["min"])), Decimal(str(rule["max"]))
@@ -138,4 +152,5 @@ def audit(documents: list[Document], rules: list[dict[str, Any]]) -> dict:
     for d in documents:
         if d.sha256:
             hashes.setdefault(d.sha256, []).append(d.name)
-    return {"schema_version": 1, "engine_version": "0.1.0a2", "rulepack_sha256": digest(json.dumps(rules, sort_keys=True).encode()), "coverage": {"complete": all(d.status == "ok" for d in documents) and all(x["scope_complete"] for x in checks), "documents": len(documents), "checks": len(checks), "counts": counts}, "documents": [asdict(d) for d in documents], "duplicate_documents": [v for v in hashes.values() if len(v) > 1], "checks": checks}
+    from . import __version__
+    return {"schema_version": 1, "engine_version": __version__, "rulepack_sha256": digest(json.dumps(rules, sort_keys=True).encode()), "coverage": {"complete": all(d.status == "ok" for d in documents) and all(x["scope_complete"] for x in checks), "documents": len(documents), "checks": len(checks), "counts": counts}, "documents": [asdict(d) for d in documents], "duplicate_documents": [v for v in hashes.values() if len(v) > 1], "checks": checks}

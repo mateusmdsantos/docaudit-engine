@@ -10,3 +10,7 @@ docaudit sample_documents/proposal.txt sample_documents/contract.txt --rules rul
 ```
 
 O exemplo contém três divergências intencionais e duas regras satisfeitas. Código de saída: 0 = verificações satisfeitas com escopo completo; 1 = divergências com escopo completo; 2 = cobertura incompleta, ambiguidade ou erro. Um resultado limpo não é garantia de conformidade normativa. PDF, DOCX, XLSX, PPTX e HTML têm extração parcial explicitamente informada; OCR, correções e IA são etapas futuras. Consulte o README em inglês para detalhes.
+
+## Versão 0.1.0a3
+
+A CLI permite `--version` e `--timeout 60` (limite de tempo configurável de 0,01 a 600 segundos). O processo de auditoria é encerrado se exceder o limite, sem emitir relatório de sucesso. Não é um isolamento de memória ou segurança completo. Consulte o [protocolo de teste independente](docs/pilot.md) e relate resultados reais com arquivos sintéticos na [issue pública](https://github.com/mateusmdsantos/docaudit-engine/issues/1).
