@@ -6,7 +6,17 @@
 
 ## Quick start
 
-Python 3.11+; Windows and Linux targeted. Install in a virtual environment:
+Python 3.11+; Windows and Linux targeted. Install the [published alpha from PyPI](https://pypi.org/project/docaudit-engine/0.1.0a4/) in a virtual environment:
+
+```sh
+pip install docaudit-engine==0.1.0a4
+```
+
+**Try the [synthetic occupational-document demo](https://github.com/mateusmdsantos/docaudit-engine/blob/v0.1.0a4/docs/occupational-example.md).** Download or clone the [v0.1.0a4 source](https://github.com/mateusmdsantos/docaudit-engine/tree/v0.1.0a4) for the sample files and run the demo command from that directory. Expected: exit code `1`, two failed checks and one pass, with complete extraction limited to the two synthetic TXT files. No real worker or client data is used.
+
+### Development from source
+
+To run the separate proposal/contract example from a source checkout, install the project in editable mode:
 
 ```sh
 python -m pip install -e '.[pdf,yaml]'
@@ -67,4 +77,4 @@ See the [public pilot protocol](docs/pilot.md) and [open call for independent te
 
 ## License and status
 
-Licensed under [Apache-2.0](LICENSE). This is an experimental alpha distribution, not a production service. PyPI publication is not yet verified. No real client files are included.
+Licensed under [Apache-2.0](LICENSE). This is an experimental alpha distribution, not a production service. No real client files are included.
