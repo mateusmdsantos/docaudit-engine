@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "rules": [
+    {"id":"amount-agreement","type":"equal","severity":"high","value_type":"number","left":{"document":"proposal.txt","pattern":"TOTAL: (?P<value>[0-9.]+)"},"right":{"document":"contract.txt","pattern":"TOTAL: (?P<value>[0-9.]+)"},"suggestion":"Reconcile commercial amounts against the approved source."},
+    {"id":"signature","type":"required","severity":"high","left":{"document":"contract.txt","pattern":"SIGNATURE: .+"}},
+    {"id":"draft-placeholder","type":"forbidden","severity":"medium","left":{"document":"contract.txt","pattern":"TODO:"}},
+    {"id":"date-order","type":"date_order","left":{"document":"proposal.txt","pattern":"DATE: (?P<value>[0-9-]+)"},"right":{"document":"contract.txt","pattern":"DATE: (?P<value>[0-9-]+)"}},
+    {"id":"proposal-range","type":"range","min":1000,"max":2000,"left":{"document":"proposal.txt","pattern":"TOTAL: (?P<value>[0-9.]+)"}}
+  ]
+}

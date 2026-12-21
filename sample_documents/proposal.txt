@@ -1,0 +1,4 @@
+PROJECT: Synthetic equipment inspection
+TOTAL: 1250.00
+DATE: 2026-12-01
+SIGNATURE: Synthetic Reviewer

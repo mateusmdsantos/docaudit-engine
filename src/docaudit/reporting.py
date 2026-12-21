@@ -1,0 +1,32 @@
+import csv
+import html
+import io
+import json
+
+
+def render(report: dict, format: str = "json") -> str:
+    if format == "json":
+        return json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    checks = report["checks"]
+    if format == "csv":
+        out = io.StringIO(newline="")
+        writer = csv.writer(out)
+        writer.writerow(["rule", "status", "severity", "description", "evidence", "suggestion", "coverage_complete", "document_limitations"])
+        for c in checks:
+            row = [c["rule_id"], c["status"], c["severity"], c["description"], json.dumps(c["evidence"], ensure_ascii=False), str(c["suggestion"]), str(report["coverage"]["complete"]), json.dumps({d["name"]: d["limitations"] for d in report["documents"]}, ensure_ascii=False)]
+            writer.writerow(["'" + v if v.lstrip().startswith(("=", "+", "-", "@")) else v for v in row])
+        return out.getvalue()
+    text = "# DocAudit report\n\n" + f"Coverage complete: {report['coverage']['complete']}\n\n" + json.dumps(report["coverage"]["counts"]) + "\n\n"
+    for d in report["documents"]:
+        text += f"Document {d['name']}: {d['status']}; " + "; ".join(d["limitations"]) + "\n"
+    for c in checks:
+        text += f"\n## {c['rule_id']} — {c['status']} ({c['severity']})\n\n{c['description']}\n\n{c['suggestion']}\n"
+        for e in c["evidence"]:
+            text += f"\n{e['document']} / {e['location']} / {e['evidence_id']}: {e['text']}\n"
+    if format == "html":
+        return '<!doctype html><html lang="en"><meta charset="utf-8"><title>DocAudit report</title><body><pre style="white-space:pre-wrap">' + html.escape(text) + "</pre></body></html>"
+    if format == "md":
+        # Neutralize raw HTML in untrusted source text.
+        # Indented code avoids Markdown links, remote images and raw HTML.
+        return "# DocAudit report\n\n" + "\n".join("    " + line for line in text.splitlines()) + "\n"
+    raise ValueError("Unsupported report format")

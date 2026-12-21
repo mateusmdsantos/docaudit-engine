@@ -1,0 +1,232 @@
+{
+  "checks": [
+    {
+      "description": "Captured values violate comparison",
+      "evidence": [
+        {
+          "document": "proposal.txt",
+          "evidence_id": "507dc2ea76fe690736f237e2575c1d4936ecd4f2700d9ca8d21ab943495c669a",
+          "location": "line:2",
+          "span": [
+            0,
+            14
+          ],
+          "text": "TOTAL: 1250.00",
+          "value": "1250.00"
+        },
+        {
+          "document": "contract.txt",
+          "evidence_id": "f02562230a2ee8b43adf4a49e67c4c250c237eed2fcdd6cc7c7c61cacb4bc2c2",
+          "location": "line:2",
+          "span": [
+            0,
+            14
+          ],
+          "text": "TOTAL: 1500.00",
+          "value": "1500.00"
+        }
+      ],
+      "id": "9f832bf321c79cfe273b3d41963b3c371ec7bff4f1242ee524af8111d4740cfc",
+      "method": "deterministic",
+      "review": "pending",
+      "rule_id": "amount-agreement",
+      "scope_complete": true,
+      "severity": "high",
+      "status": "fail",
+      "suggestion": "Reconcile commercial amounts against the approved source."
+    },
+    {
+      "description": "Required pattern not observed",
+      "evidence": [],
+      "id": "1c5052a68dd2007cee6552b715b470d2eea85325a7575094a3ae254a592b781a",
+      "method": "deterministic",
+      "review": "pending",
+      "rule_id": "signature",
+      "scope_complete": true,
+      "severity": "high",
+      "status": "fail",
+      "suggestion": "Review source evidence and rule scope."
+    },
+    {
+      "description": "Forbidden pattern observed",
+      "evidence": [
+        {
+          "document": "contract.txt",
+          "evidence_id": "aecb6c7a2bf04bba0c5bb7dd630a71cc643752bd9241595a7eba6a93e2b3fecf",
+          "location": "line:4",
+          "span": [
+            0,
+            5
+          ],
+          "text": "TODO: replace draft text",
+          "value": "TODO:"
+        }
+      ],
+      "id": "42264a7d5f83764af3e11accd7c2044beb46f7703dbf642d1e8b6ac9ca6ff4c3",
+      "method": "deterministic",
+      "review": "pending",
+      "rule_id": "draft-placeholder",
+      "scope_complete": true,
+      "severity": "medium",
+      "status": "fail",
+      "suggestion": "Review source evidence and rule scope."
+    },
+    {
+      "description": "Comparison satisfied",
+      "evidence": [
+        {
+          "document": "proposal.txt",
+          "evidence_id": "ad3ee97c1abbdb1e9b8685f8b92273e9357b89d9b868d32f6866d8ca4ab16682",
+          "location": "line:3",
+          "span": [
+            0,
+            16
+          ],
+          "text": "DATE: 2026-12-01",
+          "value": "2026-12-01"
+        },
+        {
+          "document": "contract.txt",
+          "evidence_id": "089348e55dfd487546aa39991abab92c7c6e003cc1a60372c6d52a0773f80b37",
+          "location": "line:3",
+          "span": [
+            0,
+            16
+          ],
+          "text": "DATE: 2026-12-03",
+          "value": "2026-12-03"
+        }
+      ],
+      "id": "468d5714367575fe2a86ee119601a16d68fbe70f0c9bdeea253aa1c9590ec52c",
+      "method": "deterministic",
+      "review": "not_required",
+      "rule_id": "date-order",
+      "scope_complete": true,
+      "severity": "medium",
+      "status": "pass",
+      "suggestion": "Review source evidence and rule scope."
+    },
+    {
+      "description": "Observed values within bounds",
+      "evidence": [
+        {
+          "document": "proposal.txt",
+          "evidence_id": "507dc2ea76fe690736f237e2575c1d4936ecd4f2700d9ca8d21ab943495c669a",
+          "location": "line:2",
+          "span": [
+            0,
+            14
+          ],
+          "text": "TOTAL: 1250.00",
+          "value": "1250.00"
+        }
+      ],
+      "id": "612d467f0445bd4e81265b0528ac0773dc32faa73566cccdef7dfcef8dfe1ff5",
+      "method": "deterministic",
+      "review": "not_required",
+      "rule_id": "proposal-range",
+      "scope_complete": true,
+      "severity": "medium",
+      "status": "pass",
+      "suggestion": "Review source evidence and rule scope."
+    }
+  ],
+  "coverage": {
+    "checks": 5,
+    "complete": true,
+    "counts": {
+      "fail": 3,
+      "inconclusive": 0,
+      "pass": 2
+    },
+    "documents": 2
+  },
+  "documents": [
+    {
+      "evidence": [
+        {
+          "document": "proposal.txt",
+          "id": "8b78997e84cf1b7e508438db3981ff7a7698a308b53c8a5d73d0a80c4552bd5c",
+          "kind": "text",
+          "location": "line:1",
+          "sha256": "533f772bf9d46b944aabcb72c01d05dde48763fb9c055f0e1eda16a4c3da55c9",
+          "text": "PROJECT: Synthetic equipment inspection"
+        },
+        {
+          "document": "proposal.txt",
+          "id": "507dc2ea76fe690736f237e2575c1d4936ecd4f2700d9ca8d21ab943495c669a",
+          "kind": "text",
+          "location": "line:2",
+          "sha256": "91b15b5e972238657c4f9e0da4b4614fcd9920f7621256f753ec24b714095e3c",
+          "text": "TOTAL: 1250.00"
+        },
+        {
+          "document": "proposal.txt",
+          "id": "ad3ee97c1abbdb1e9b8685f8b92273e9357b89d9b868d32f6866d8ca4ab16682",
+          "kind": "text",
+          "location": "line:3",
+          "sha256": "774028a17e3ba4bea86a5e28717e9522864033c4ab890d5550c38744c6530061",
+          "text": "DATE: 2026-12-01"
+        },
+        {
+          "document": "proposal.txt",
+          "id": "e85aac5f4497f02efacd351fc7d1847bc2cdf9e0c89d6bbec1dbb478aac84516",
+          "kind": "text",
+          "location": "line:4",
+          "sha256": "45f0dc74907580a77ebb6e38f3c96f46a960528022bec0b53d6da56a9a7ab312",
+          "text": "SIGNATURE: Synthetic Reviewer"
+        }
+      ],
+      "format": ".txt",
+      "limitations": [],
+      "name": "proposal.txt",
+      "sha256": "5194a7fb720211de6b31cb2ec5e5a9e26818946c24a1c71125aeb214728c1afb",
+      "status": "ok"
+    },
+    {
+      "evidence": [
+        {
+          "document": "contract.txt",
+          "id": "2f90116b0b865326b7b0ef50f17c85b3e4dd06bfb01e9e4472abd1704e71a38f",
+          "kind": "text",
+          "location": "line:1",
+          "sha256": "533f772bf9d46b944aabcb72c01d05dde48763fb9c055f0e1eda16a4c3da55c9",
+          "text": "PROJECT: Synthetic equipment inspection"
+        },
+        {
+          "document": "contract.txt",
+          "id": "f02562230a2ee8b43adf4a49e67c4c250c237eed2fcdd6cc7c7c61cacb4bc2c2",
+          "kind": "text",
+          "location": "line:2",
+          "sha256": "de4d5f0b9d5b3b6ab4cfeef72590b7dc395636fa2c1964639623443277ca0c3c",
+          "text": "TOTAL: 1500.00"
+        },
+        {
+          "document": "contract.txt",
+          "id": "089348e55dfd487546aa39991abab92c7c6e003cc1a60372c6d52a0773f80b37",
+          "kind": "text",
+          "location": "line:3",
+          "sha256": "fc85855ee6e93eef436d2b77928acffbf88ae14ab7b07146b9e47c3711515862",
+          "text": "DATE: 2026-12-03"
+        },
+        {
+          "document": "contract.txt",
+          "id": "aecb6c7a2bf04bba0c5bb7dd630a71cc643752bd9241595a7eba6a93e2b3fecf",
+          "kind": "text",
+          "location": "line:4",
+          "sha256": "c876c7287afebf30ffc8a70a402cbdc69ede52a7c12f039b64b72bbe3f14dd68",
+          "text": "TODO: replace draft text"
+        }
+      ],
+      "format": ".txt",
+      "limitations": [],
+      "name": "contract.txt",
+      "sha256": "dcee5faf1d098a646f8218384665df656f9f7dd2775960ea88e7b51bf723c158",
+      "status": "ok"
+    }
+  ],
+  "duplicate_documents": [],
+  "engine_version": "0.1.0a2",
+  "rulepack_sha256": "713a0cf201352261c98c6d00d56731307f96c73f088a5a5dad97f77c46f4e4c2",
+  "schema_version": 1
+}

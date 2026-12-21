@@ -1,0 +1,4 @@
+PROJECT: Synthetic equipment inspection
+TOTAL: 1500.00
+DATE: 2026-12-03
+TODO: replace draft text

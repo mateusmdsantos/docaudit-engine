@@ -1,0 +1,12 @@
+# DocAudit Engine — prévia de desenvolvimento
+
+Licença: [Apache-2.0](LICENSE).
+
+Motor local determinístico para auditoria cruzada de documentos, com evidências rastreáveis e regras JSON/YAML. Não exige IA ou envio de documentos à nuvem.
+
+```powershell
+python -m pip install -e ".[pdf,yaml]"
+docaudit sample_documents/proposal.txt sample_documents/contract.txt --rules rulepacks/demo.json --out report.json
+```
+
+O exemplo contém três divergências intencionais e duas regras satisfeitas. Código de saída: 0 = verificações satisfeitas com escopo completo; 1 = divergências com escopo completo; 2 = cobertura incompleta, ambiguidade ou erro. Um resultado limpo não é garantia de conformidade normativa. PDF, DOCX, XLSX, PPTX e HTML têm extração parcial explicitamente informada; OCR, correções e IA são etapas futuras. Consulte o README em inglês para detalhes.
