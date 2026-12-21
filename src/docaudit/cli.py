@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rules", required=True, help="Trusted JSON or YAML rulepack")
     parser.add_argument("--format", choices=["json", "html", "md", "csv"], default="json")
     parser.add_argument("--out", help="New output path; never overwrites existing files")
+    parser.add_argument("--redact-evidence", action="store_true", help="Omit extracted text and captured values; metadata remains sensitive")
     parser.add_argument("--timeout", type=float, default=60.0, help="Maximum audit worker time in seconds (0.01–600; default 60)")
     args = parser.parse_args(argv)
     try:
@@ -30,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("Timeout must be between 0.01 and 600 seconds")
         if args.out and Path(args.out).exists():
             raise FileExistsError(f"Output already exists: {args.out}")
-        proc = worker_request({"documents": args.documents, "rules": args.rules, "format": args.format}, args.timeout)
+        proc = worker_request({"documents": args.documents, "rules": args.rules, "format": args.format, "redact_evidence": args.redact_evidence}, args.timeout)
         if proc.returncode not in (0, 1, 2) or not proc.stdout:
             detail = proc.stderr.strip().splitlines()
             raise ValueError(detail[-1][:500] if detail else "Audit worker failed without a report")

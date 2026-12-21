@@ -14,3 +14,7 @@ O exemplo contém três divergências intencionais e duas regras satisfeitas. C�
 ## Versão 0.1.0a3
 
 A CLI permite `--version` e `--timeout 60` (limite de tempo configurável de 0,01 a 600 segundos). O processo de auditoria é encerrado se exceder o limite, sem emitir relatório de sucesso. Não é um isolamento de memória ou segurança completo. Consulte o [protocolo de teste independente](docs/pilot.md) e relate resultados reais com arquivos sintéticos na [issue pública](https://github.com/mateusmdsantos/docaudit-engine/issues/1).
+
+## Versão 0.1.0a4
+
+A opção --redact-evidence oculta texto extraído e valores capturados, mantendo identificadores e resultados. Não anonimiza os relatórios: nomes de arquivos, hashes e regras continuam presentes. O leitor YAML rejeita chaves duplicadas e aliases. Veja o [exemplo ocupacional sintético](docs/occupational-example.md) e a [documentação](docs/index.md).

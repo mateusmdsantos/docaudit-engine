@@ -1,6 +1,6 @@
 # Rulepack contract v1
 
-A JSON object with `version: 1` and `rules` array. YAML uses the same structure and an optional safe loader. Rules are trusted operator configuration, never extracted from document instructions.
+A JSON object with `version: 1` and `rules` array. YAML uses the same structure and an optional safe loader; duplicate/non-string mapping keys and aliases are rejected. Rules are trusted operator configuration, never extracted from document instructions.
 
 - `id`: unique nonempty string; `type`: required, forbidden, equal, range, date_order, duplicates.
 - `left`, and `right` for equal/date_order: `{ "document": "file.txt", "pattern": "TOTAL: (?P<value>[0-9.]+)" }`. Document basenames must be unique. Python regular expressions run independently over each evidence item; named group `value` captures field values, otherwise entire match is used. No fuzzy joins.

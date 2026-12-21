@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docaudit-engine"
-version = "0.1.0a3"
+version = "0.1.0a4"
 description = "Local evidence-first document auditing with deterministic rules"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -20,6 +20,12 @@ dev = ["coverage>=7,<8", "pip-audit>=2,<3", "wheel>=0.45,<1"]
 
 [project.scripts]
 docaudit = "docaudit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mateusmdsantos/docaudit-engine"
+Issues = "https://github.com/mateusmdsantos/docaudit-engine/issues"
+Documentation = "https://github.com/mateusmdsantos/docaudit-engine/tree/main/docs"
+Changelog = "https://github.com/mateusmdsantos/docaudit-engine/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
