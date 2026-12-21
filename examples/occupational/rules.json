@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "rules": [
+    {"id":"group-match","type":"equal","left":{"document":"inventory.txt","pattern":"GROUP: (?P<value>.+)"},"right":{"document":"monitoring.txt","pattern":"GROUP: (?P<value>.+)"}},
+    {"id":"noise-match","type":"equal","value_type":"number","left":{"document":"inventory.txt","pattern":"NOISE: (?P<value>[0-9.]+)"},"right":{"document":"monitoring.txt","pattern":"NOISE: (?P<value>[0-9.]+)"}},
+    {"id":"review-marker","type":"required","left":{"document":"monitoring.txt","pattern":"REVIEW: COMPLETE"}}
+  ]
+}
