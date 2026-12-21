@@ -1,6 +1,8 @@
 # DocAudit Engine (working name)
 
-**Development preview — 0.1.0a3.** Local, evidence-first document validation across heterogeneous files. It runs without an LLM, API key, telemetry or network access. It is not an assurance opinion, legal compliance certification, or full visual document review.
+**Development preview - 0.1.0a4.** Local, evidence-first document validation across heterogeneous files. It runs without an LLM, API key, telemetry or network access. It is not an assurance opinion, legal compliance certification, or full visual document review.
+
+[CI results](https://github.com/mateusmdsantos/docaudit-engine/actions) · [Documentation](docs/index.md) · [Changelog](CHANGELOG.md) · [Português](README.pt-BR.md)
 
 ## Quick start
 
@@ -47,6 +49,8 @@ Document + Evidence ------------------------> rule engine
 ```
 
 The normalized evidence API and versioned rulepack schema are the primary extension seams. Semantic adapters, correction, persistent cache, plugin SDK, REST/MCP and UI are roadmap items, not implemented in this preview. See `docs/rules.md`, `SECURITY.md`, `ROADMAP.md`.
+
+Use `--redact-evidence` to replace extracted text and matched values in all report formats; filenames, hashes, locations, rule IDs and operator guidance remain. Reports are not anonymous. See the [synthetic occupational-document example](docs/occupational-example.md).
 
 ## Tests and benchmark
 
