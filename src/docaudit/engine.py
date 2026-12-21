@@ -20,8 +20,23 @@ def load_rules(path: str | Path) -> list[dict[str, Any]]:
         raise ValueError("Rulepack exceeds size limit")
     if p.suffix.lower() in {".yaml", ".yml"}:
         import yaml
+        class StrictLoader(yaml.SafeLoader):
+            def compose_node(self, parent, index):
+                if self.check_event(yaml.AliasEvent):
+                    raise ValueError("YAML aliases are not supported in rulepacks")
+                return super().compose_node(parent, index)
+
+            def construct_mapping(self, node, deep=False):
+                result = {}
+                for key_node, value_node in node.value:
+                    key = self.construct_object(key_node, deep=deep)
+                    if not isinstance(key, str) or key in result:
+                        raise ValueError("Duplicate or non-string YAML rulepack key")
+                    result[key] = self.construct_object(value_node, deep=deep)
+                return result
+
         try:
-            obj = yaml.safe_load(raw)
+            obj = yaml.load(raw, Loader=StrictLoader)
         except yaml.YAMLError as exc:
             raise ValueError("Invalid YAML rulepack") from exc
     else:
