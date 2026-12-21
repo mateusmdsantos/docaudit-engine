@@ -1,3 +1,5 @@
 # Maintainers
 
-No public maintainer identity or role has been verified yet. Repository ownership and preferred public contact will be recorded after the owner authorizes publication. Do not claim independent contributors before they exist.
+Repository owner and initial maintainer: [@mateusmdsantos](https://github.com/mateusmdsantos).
+
+Submit reproducible issues using synthetic documents only. See CONTRIBUTING.md and SECURITY.md. The project is an initial alpha; no independent contributor or external adoption history is claimed.
